@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import { CartContext } from "../../context/cartContext";
 import { useContext } from "react";
+import { MdOutlinePets } from "react-icons/md";
 
 
 export default function Header() {
@@ -10,9 +11,9 @@ export default function Header() {
   const { cartAmount } = useContext(CartContext);
 
   return (
-    <div className="flex justify-between bg-blue-600 text-white p-6">
-      <Link to={"/"} className="font-bold text-2xl">
-
+    <div className="flex justify-between bg-blue-600 text-white py-6 px-48">
+      <Link to={"/"} className="flex justify-center items-center gap-2 font-bold text-2xl">
+        <MdOutlinePets />
         PetDev
       </Link>
 
