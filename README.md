@@ -1,75 +1,94 @@
-# React + TypeScript + Vite
+# PetDev — E-commerce PetShop
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação front-end de um e-commerce de produtos para pets, desenvolvida com **React**, **TypeScript**, **Vite**, **Tailwind CSS v4** e **Context API**, consumindo uma API fake com **JSON Server**.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Página Home (`/`)**
+  - Listagem de produtos consumidos via API (`http://localhost:3000/products`).
+  - Grid responsivo de cards com imagem, título, preço formatado em Real (`BRL`) e botão para adicionar ao carrinho.
+- **Cabeçalho (`Header`)**
+  - Identidade visual da loja com navegação para a Home.
+  - Ícone do carrinho com badge dinâmico exibindo a quantidade de itens adicionados.
+- **Página do Carrinho (`/cart`)**
+  - Listagem dos produtos adicionados ao carrinho.
+  - Controles para aumentar (`+1`) e diminuir (`-1`) a quantidade de cada item, removendo automaticamente quando chegar a zero.
+  - Cálculo em tempo real do **subtotal** por produto e do **total geral** da compra.
+  - Botão **Finalizar compra** que limpa o carrinho e exibe um alerta de confirmação na tela.
+  - Estado vazio amigável com link para retornar à loja.
 
-## React Compiler
+## Tecnologias Utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [React](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`)
+- [React Router](https://reactrouter.com/)
+- [React Icons](https://react-icons.github.io/react-icons/)
+- **Context API** para gerenciamento de estado global do carrinho
+- [JSON Server](https://github.com/typicode/json-server) para simulação da API REST (`db.json`)
 
-## Expanding the ESLint configuration
+## Estrutura do Projeto
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+petdev/
+├── db.json                        # Base de dados fake de produtos (JSON Server)
+├── index.html
+├── package.json
+├── vite.config.ts
+└── src/
+    ├── App.tsx                    # Configuração de rotas e CartProvider
+    ├── main.tsx                   # Ponto de entrada da aplicação
+    ├── index.css                  # Importação do Tailwind CSS
+    ├── components/
+    │   ├── CardProduct/           # Card individual de produto
+    │   └── Header/                # Cabeçalho com ícone e badge do carrinho
+    ├── context/
+    │   └── cartContext.tsx        # Context API (cart, total, add, remove, clear)
+    ├── layout/                    # Layout base com Header + Outlet
+    └── pages/
+        ├── Home/                  # Vitrine de produtos
+        └── Cart/                  # Página do carrinho e finalização de compra
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Como Rodar o Projeto Localmente
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Pré-requisitos
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- [Node.js](https://nodejs.org/) (v18+)
+- `npm`
 
+### 1. Instalar as dependências
+
+```bash
+npm install
 ```
+
+### 2. Iniciar a API fake (JSON Server)
+
+Em um terminal, na raiz do projeto, execute:
+
+```bash
+npx json-server --watch db.json --port 3000
+```
+
+*(Caso tenha o `json-server` instalado globalmente, também pode rodar `json-server --watch db.json`.)*
+
+A API ficará disponível em `http://localhost:3000/products`.
+
+### 3. Iniciar a aplicação React
+
+Em outro terminal, execute:
+
+```bash
+npm run dev
+```
+
+Acesse o endereço exibido no terminal (normalmente `http://localhost:5173`).
+
+## Scripts Disponíveis
+
+- `npm run dev` — inicia o servidor de desenvolvimento com Vite.
+- `npm run build` — valida o TypeScript (`tsc -b`) e gera o build de produção.
+- `npm run lint` — executa o ESLint no projeto.
+- `npm run preview` — pré-visualiza o build de produção localmente.
