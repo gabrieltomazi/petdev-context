@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { CartContext } from "../../context/cartContext";
 import { Link } from "react-router";
 
@@ -6,15 +6,26 @@ import { Link } from "react-router";
 
 export default function Cart() {
 
-  const { cart, total, addItemCart, removeItemCart } = useContext(CartContext);
+  const { cart, total, addItemCart, removeItemCart, clearCart } = useContext(CartContext);
 
+  const [orderFinished, setOrderFinished] = useState(false);
 
+  function handleCheckout() {
+    clearCart();
+    setOrderFinished(true);
+  }
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
       <h1 className="font-bold text-2xl text-center mb-8">
         Meu Carrinho
       </h1>
+
+      {orderFinished && (
+        <div className="mb-6 rounded-md bg-green-100 border border-green-400 text-green-800 px-4 py-3 text-center font-medium">
+          Compra realizada com sucesso! Obrigado por comprar na PetShop.
+        </div>
+      )}
 
       {cart.length === 0 ? (
         <div className="text-center space-y-4">
@@ -95,9 +106,18 @@ export default function Cart() {
               Continuar comprando
             </Link>
 
-            <p className="font-bold text-xl text-gray-900">
-              Total: {total}
-            </p>
+            <div className="flex flex-col sm:flex-row items-center gap-4">
+              <p className="font-bold text-xl text-gray-900">
+                Total: {total}
+              </p>
+
+              <button
+                onClick={handleCheckout}
+                className="bg-green-600 text-white font-semibold px-6 py-2 rounded-md cursor-pointer hover:bg-green-700 transition"
+              >
+                Finalizar compra
+              </button>
+            </div>
           </div>
         </div>
       )}

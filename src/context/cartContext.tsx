@@ -12,6 +12,7 @@ interface CartContextData {
   cartAmount: number,
   addItemCart: (newItem: PetProducts) => void
   removeItemCart: (product: CartProps) => void
+  clearCart: () => void
   total: string;
 }
 
@@ -62,6 +63,10 @@ export default function CartProvider({ children }: CartProviderProps) {
     setCart(removeItem)
   }
 
+  function clearCart() {
+    setCart([])
+  }
+
 
   return (
     <CartContext.Provider
@@ -70,6 +75,7 @@ export default function CartProvider({ children }: CartProviderProps) {
         cartAmount: cart.length,
         addItemCart,
         removeItemCart,
+        clearCart,
         total
       }}
     >
