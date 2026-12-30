@@ -32,7 +32,10 @@ Aplicação front-end de um e-commerce de produtos para pets, desenvolvida com *
 
 ```text
 petdev/
+├── api/
+│   └── products.js                # Serverless Function da Vercel (/api/products)
 ├── db.json                        # Base de dados fake de produtos (JSON Server)
+├── vercel.json                    # Rewrites para rotas SPA e /api na Vercel
 ├── index.html
 ├── package.json
 ├── vite.config.ts
@@ -85,6 +88,14 @@ npm run dev
 ```
 
 Acesse o endereço exibido no terminal (normalmente `http://localhost:5173`).
+
+## Deploy na Vercel
+
+O projeto já está preparado para deploy direto na [Vercel](https://vercel.com/) sem necessidade de subir o `json-server` separadamente:
+
+- Em **desenvolvimento** (`npm run dev`), a aplicação consome `http://localhost:3000/products` (JSON Server).
+- Em **produção** (Vercel), a aplicação consome automaticamente `/api/products`, servido pela Serverless Function em `api/products.js` a partir do `db.json`.
+- O arquivo `vercel.json` garante o redirecionamento correto das rotas do React Router (como `/cart`) sem erro 404 ao recarregar a página.
 
 ## Scripts Disponíveis
 
