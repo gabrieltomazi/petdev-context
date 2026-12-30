@@ -2,6 +2,8 @@
 
 Aplicação front-end de um e-commerce de produtos para pets, desenvolvida com **React**, **TypeScript**, **Vite**, **Tailwind CSS v4** e **Context API**, consumindo uma API fake com **JSON Server**.
 
+**Acesse a aplicação online:** https://petdev-context.vercel.app/
+
 ## Funcionalidades
 
 - **Página Home (`/`)**
@@ -14,7 +16,8 @@ Aplicação front-end de um e-commerce de produtos para pets, desenvolvida com *
   - Listagem dos produtos adicionados ao carrinho.
   - Controles para aumentar (`+1`) e diminuir (`-1`) a quantidade de cada item, removendo automaticamente quando chegar a zero.
   - Cálculo em tempo real do **subtotal** por produto e do **total geral** da compra.
-  - Botão **Finalizar compra** que limpa o carrinho e exibe um alerta de confirmação na tela.
+  - Botão **Finalizar compra** que limpa o carrinho e exibe uma confirmação de sucesso na tela.
+  - Notificações em tempo real com **React Toastify** ao adicionar/remover produtos, finalizar a compra ou em caso de erro ao carregar a API.
   - Estado vazio amigável com link para retornar à loja.
 
 ## Tecnologias Utilizadas
@@ -25,6 +28,7 @@ Aplicação front-end de um e-commerce de produtos para pets, desenvolvida com *
 - [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`)
 - [React Router](https://reactrouter.com/)
 - [React Icons](https://react-icons.github.io/react-icons/)
+- [React Toastify](https://fkhadra.github.io/react-toastify/) para notificações de feedback ao usuário
 - **Context API** para gerenciamento de estado global do carrinho
 - [JSON Server](https://github.com/typicode/json-server) para simulação da API REST (`db.json`)
 
