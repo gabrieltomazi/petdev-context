@@ -13,7 +13,10 @@ export default function Home() {
   useEffect(() => {
     async function fetchProduct() {
       try {
-        const response = await fetch("http://localhost:3000/products")
+        const apiUrl = import.meta.env.DEV
+          ? "http://localhost:3000/products"
+          : "/api/products"
+        const response = await fetch(apiUrl)
         if (!response.ok) {
           throw new Error("Erro ao buscar produtos")
         }
