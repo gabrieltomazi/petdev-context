@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { PetProducts } from "../../components/CardProduct";
 import CardProduct from "../../components/CardProduct";
+import { toast } from "react-toastify";
 
 
 
@@ -24,7 +25,7 @@ export default function Home() {
         setProducts(productsFetch)
 
       } catch (err) {
-        console.error(err)
+        toast.error("Não foi possível carregar os produtos.");
       }
     }
     fetchProduct();

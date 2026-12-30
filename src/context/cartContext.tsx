@@ -1,5 +1,6 @@
 import { createContext, useState, type ReactNode } from "react"
 import type { PetProducts } from "../components/CardProduct"
+import { toast } from "react-toastify"
 
 interface CartProps extends PetProducts {
   amount: number,
@@ -37,6 +38,7 @@ export default function CartProvider({ children }: CartProviderProps) {
       cartList[indexItem].amount += 1;
       cartList[indexItem].total = cartList[indexItem].amount * cartList[indexItem].price
       setCart(cartList);
+      toast.success("Produto adicionado ao carrinho!")
       return
     }
     const data = {
@@ -45,6 +47,7 @@ export default function CartProvider({ children }: CartProviderProps) {
       total: newItem.price
     }
     setCart([...cart, data])
+    toast.success("Produto adicionado ao carrinho!")
   }
 
   function removeItemCart(product: CartProps) {
@@ -59,8 +62,8 @@ export default function CartProvider({ children }: CartProviderProps) {
     }
 
     const removeItem = cart.filter((item) => item.id !== product.id)
-
     setCart(removeItem)
+    toast.info("Produto removido do carrinho.");
   }
 
   function clearCart() {

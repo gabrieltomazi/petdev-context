@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { CartContext } from "../../context/cartContext";
 import { Link } from "react-router";
+import { toast } from "react-toastify";
 
 
 
@@ -13,6 +14,7 @@ export default function Cart() {
   function handleCheckout() {
     clearCart();
     setOrderFinished(true);
+    toast.success("Compra realizada com sucesso!")
   }
 
   return (
